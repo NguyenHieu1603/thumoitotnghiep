@@ -147,6 +147,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.65 "Be Vietn
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:8px;margin-top:22px;height:min(52svh,440px)}
 .grid div{background:linear-gradient(160deg,var(--blush),light-dark(#d7bdb5,#2d2320));background-size:cover;background-position:center;display:grid;place-items:end start;padding:10px;color:#fff;font:italic 16px "Cormorant Garamond"}
 .grid div:nth-child(1){grid-row:span 2}
+.story .pad>.grid{margin:22px -30px 0;gap:3px;height:min(68svh,580px)!important}
+.story .pad>.grid>div{border-radius:0}
+@media(max-height:700px){.story .pad>.grid{height:56svh!important;margin-top:16px}}
 
 /* s5 place */
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 8px;width:100%}
