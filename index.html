@@ -147,11 +147,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.65 "Be Vietn
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:8px;margin-top:22px;height:min(52svh,440px)}
 .grid div{background:linear-gradient(160deg,var(--blush),light-dark(#d7bdb5,#2d2320));background-size:cover;background-position:center;display:grid;place-items:end start;padding:10px;color:#fff;font:italic 16px "Cormorant Garamond"}
 .grid div:nth-child(1){grid-row:span 2}
-.album>.grid{flex:none;width:100%;margin:0;gap:3px;height:min(72svh,640px)!important;position:relative;z-index:11}
+.album>.pad{flex:none;padding:58px 30px 18px;justify-content:flex-start}
+.album>.grid{flex:1 1 auto;min-height:0;width:100%;margin:0;gap:3px;height:auto!important;position:relative;z-index:11}
 .album>.grid>div{border-radius:0}
-.album>.grid::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(transparent,var(--ivory));pointer-events:none;z-index:2}
-.album>.grid+.pad{padding-top:6px;padding-bottom:64px;justify-content:flex-start}
-@media(max-height:700px){.album>.grid{height:66svh!important}.album .ttl{font-size:30px}}
+@media(max-height:700px){.album>.pad{padding:48px 30px 12px}.album .ttl{font-size:32px}}
 
 /* s5 place */
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 8px;width:100%}
@@ -293,11 +292,11 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
 
  <!-- 4 moments -->
  <section class="story album">
-  <div class="grid" id="grid"><div class="slot g1" data-slot="a1" data-cap="Ảnh 1"></div><div class="slot g2" data-slot="a2" data-cap="Ảnh 2"></div><div class="slot g3" data-slot="a3" data-cap="Ảnh 3"></div><div class="slot g4" data-slot="a4" data-cap="Ảnh 4"></div><div class="slot g5" data-slot="a5" data-cap="Ảnh 5"></div></div>
   <div class="pad">
    <div class="label">Khoảnh khắc</div>
    <div class="ttl">Bốn năm, <em>một hành trình</em></div>
   </div>
+  <div class="grid" id="grid"><div class="slot g1" data-slot="a1" data-cap="Ảnh 1"></div><div class="slot g2" data-slot="a2" data-cap="Ảnh 2"></div><div class="slot g3" data-slot="a3" data-cap="Ảnh 3"></div><div class="slot g4" data-slot="a4" data-cap="Ảnh 4"></div><div class="slot g5" data-slot="a5" data-cap="Ảnh 5"></div></div>
  </section>
 
  <!-- 5 place -->
