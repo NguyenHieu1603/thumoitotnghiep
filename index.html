@@ -270,7 +270,7 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
  <section class="story invite">
   <div class="pad center">
    <div class="label">Trân trọng kính mời</div>
-   <div class="scr" style="margin-top:8px">bạn thân của mình</div>
+   <div class="scr" id="guest" style="margin-top:8px">bạn thân của mình</div>
    <p style="margin:10px 0 0">đến dự buổi bảo vệ đồ án tốt nghiệp<br>ngành Truyền thông đa phương tiện</p>
    <div class="when"><span>Thứ năm</span><b>17</b><span>09:15</span></div>
    <div class="label">Tháng 12 · 2026</div>
@@ -398,6 +398,9 @@ document.getElementById('rsvp').addEventListener('submit',async e=>{e.preventDef
 });
 
 }
+(()=>{const q=new URLSearchParams(location.search);const n=(q.get('to')||q.get('ten')||'').replace(/\s+/g,' ').trim().slice(0,40);if(!n)return;
+ const g=document.getElementById('guest');if(g){g.textContent=n;if(n.length>16)g.style.fontSize='clamp(30px,9vw,44px)';}
+ const nm=document.getElementById('nm');if(nm&&!nm.value)nm.value=n;})();
 </script>
 </body>
 </html>
