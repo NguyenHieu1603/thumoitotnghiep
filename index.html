@@ -177,6 +177,13 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
 .story .pad,.story form,.story a,.story button{position:relative;z-index:11}
 .story .pad,.story .pad *{pointer-events:none}
 .story .pad :is(form,form *,a,button,#out){pointer-events:auto}
+.arw{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));z-index:22;width:38px;height:38px;border-radius:50%;border:0;background:#0000002e;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .45s ease,transform .3s ease,visibility .45s;opacity:.9}
+.arw svg{width:18px;height:18px}
+#prevB{left:10px}#nextB{right:10px}
+.app.light .arw{background:light-dark(#2b25221a,#f2ece61f);color:var(--ink)}
+.arw.off{opacity:0;visibility:hidden;transform:scale(.8)}
+.app.idle .arw:not(.off){opacity:.28}
+.arw:hover,.arw:focus-visible{opacity:1!important}
 .note{font-size:11px;color:var(--mute);margin-top:14px}
 :focus-visible{outline:1px solid var(--rose);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -205,6 +212,8 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
  </div>
  <button class="navzone" id="prevZ" aria-label="Trang trước"></button>
  <button class="navzone" id="nextZ" aria-label="Trang sau"></button>
+ <button type="button" class="arw off" id="prevB" aria-label="Về trang trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button type="button" class="arw" id="nextB" aria-label="Sang trang sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 
 
  <!-- 1 cover -->
@@ -327,11 +336,16 @@ const D={name:"Trang Trần",when:"2026-12-17T09:15:00+07:00"};
 const S=[...document.querySelectorAll('.story')],bars=document.getElementById('bars');
 bars.innerHTML=S.map(()=>'<i><b></b></i>').join('');
 const B=[...bars.children];let cur=0;
-const show=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));B.forEach((b,k)=>b.classList.toggle('on',k<=cur));document.getElementById('app').classList.toggle('light',!S[cur].classList.contains('dark'));};
+const show=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));B.forEach((b,k)=>b.classList.toggle('on',k<=cur));document.getElementById('app').classList.toggle('light',!S[cur].classList.contains('dark'));pB.classList.toggle('off',cur===0);nB.classList.toggle('off',cur===S.length-1);wake();};
 const env=document.getElementById('env'),intro=document.getElementById('intro');
 const open=()=>{if(env.classList.contains('open'))return;env.classList.add('open');window.__startMusic&&window.__startMusic();setTimeout(()=>{intro.classList.add('done');show(0);},1900);};
 env.addEventListener('click',open);intro.addEventListener('click',open);
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+const pB=document.getElementById('prevB'),nB=document.getElementById('nextB'),appEl=document.getElementById('app');let idleT;
+const wake=()=>{appEl.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>appEl.classList.add('idle'),4000);};
+['pointerdown','pointermove','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+pB.addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+nB.addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
 document.getElementById('prevZ').onclick=()=>show(cur-1);
 document.getElementById('nextZ').onclick=()=>show(cur+1);
 document.getElementById('again').onclick=()=>show(0);
