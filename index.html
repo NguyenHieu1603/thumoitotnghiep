@@ -397,7 +397,7 @@ document.getElementById('rsvp').addEventListener('submit',async e=>{e.preventDef
 });
 
 }
-(()=>{const q=new URLSearchParams(location.search);const n=(q.get('to')||q.get('ten')||'').replace(/\s+/g,' ').trim().slice(0,40);if(!n)return;
+(()=>{const q=new URLSearchParams(location.search);let h='';try{h=decodeURIComponent(location.hash.slice(1)).replace(/_/g,' ').replace(/^(to|ten)=/,'');}catch(e){}const n=(q.get('to')||q.get('ten')||h||'').replace(/\s+/g,' ').trim().slice(0,40);if(!n)return;
  const g=document.getElementById('guest');if(g){g.textContent=n;if(n.length>16)g.style.fontSize='clamp(30px,9vw,44px)';}
  const nm=document.getElementById('nm');if(nm&&!nm.value)nm.value=n;})();
 </script>

@@ -46,7 +46,7 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);}catch(e){const 
 let list=[];
 const make=()=>{
  const names=[...new Set($('names').value.split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean))].map(s=>s.slice(0,40));
- list=names.map(n=>({n,u:BASE+'?to='+encodeURIComponent(n)}));
+ list=names.map(n=>({n,u:BASE+'#'+encodeURIComponent(n).replace(/%20/g,'_')}));
  const out=$('out');out.replaceChildren();
  list.forEach(({n,u})=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=n;
   const a=document.createElement('a');a.href=u;a.target='_blank';a.textContent=u;
