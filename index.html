@@ -188,6 +188,11 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
 .arw.off{opacity:0;visibility:hidden;transform:scale(.8)}
 .app.idle .arw:not(.off){opacity:.28}
 .arw:hover,.arw:focus-visible{opacity:1!important}
+.letter>.wide{flex:none;width:100%;height:min(66.7vw,30svh);margin:0;border-radius:0;position:relative;z-index:11;pointer-events:none;background-position:center}
+.letter>.wide.has::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,var(--ivory));pointer-events:none}
+.letter>.wide.has+.pad{padding-top:10px;padding-bottom:64px;justify-content:flex-start}
+@media(max-height:820px){.letter>.wide.has+.pad .thin{margin:14px 0}.letter>.wide.has+.pad p.lead{margin-bottom:10px}.letter>.wide.has+.pad .scr{font-size:34px;margin-top:2px}}
+@media(max-height:700px){.letter>.wide{height:27svh}.letter>.wide.has+.pad .thin{margin:12px 0}.letter>.wide.has+.pad p{font-size:12.5px;line-height:1.5;margin-bottom:7px}.letter>.wide.has+.pad p.lead{font-size:16.5px}.letter>.wide.has+.pad .scr{font-size:28px;margin-top:0}}
 .note{font-size:11px;color:var(--mute);margin-top:14px}
 :focus-visible{outline:1px solid var(--rose);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -270,8 +275,8 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
 
  <!-- 3 letter -->
  <section class="story letter">
+  <div class="wide slot" data-slot="letter" data-cap="Ảnh cho thư"></div>
   <div class="pad">
-   <div class="wide slot" data-slot="letter" data-cap="Ảnh cho thư"></div>
    <div class="label">Đôi lời</div>
    <div class="thin"></div>
    <p class="lead">Helu cả nhà, vậy là sau 4 năm thì mình cũng bước tới chặng đường này rồi, mình còn không nghĩ rằng chỉ vài ngày nữa thôi là mình sẽ bảo vệ đồ án tốt nghiệp.</p>
@@ -365,8 +370,13 @@ tick();setInterval(tick,1000);
 const toast=document.getElementById('toast');let tt;
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);};
 const V='?v=2';
-document.querySelectorAll('[data-slot]').forEach(el=>{const u='img/'+el.dataset.slot+'.jpg'+V;const im=new Image();
- im.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.classList.add('has');};im.src=u;});
+const POS={};const nat={};const fslots=[...document.querySelectorAll('[data-slot]')];
+const fit=el=>{const k=el.dataset.slot,p=POS[k]||{},n=nat[k],z=Math.max(1,p.z||1);el.style.backgroundPosition=(p.x??50)+'% '+(p.y??50)+'%';
+ if(!n||z===1){el.style.backgroundSize='cover';return;}const ew=el.clientWidth,eh=el.clientHeight;if(!ew||!eh)return;
+ const sc=Math.max(ew/n.w,eh/n.h)*z;el.style.backgroundSize=(n.w*sc)+'px '+(n.h*sc)+'px';};
+addEventListener('resize',()=>fslots.forEach(el=>el.classList.contains('has')&&fit(el)));
+fslots.forEach(el=>{const u='img/'+el.dataset.slot+'.jpg'+V;const im=new Image();
+ im.onload=()=>{nat[el.dataset.slot]={w:im.naturalWidth,h:im.naturalHeight};el.style.backgroundImage=`url("${u}")`;el.classList.add('has');fit(el);};im.src=u;});
 const bgm=document.getElementById('bgm'),mb=document.getElementById('music');let wantPlay=false;
 bgm.addEventListener('canplay',()=>{mb.hidden=false;},{once:true});
 bgm.src='music.mp3'+V;
