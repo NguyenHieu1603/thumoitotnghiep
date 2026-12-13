@@ -137,6 +137,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.65 "Be Vietn
 /* s3 letter */
 .letter q{display:block;font:italic 300 30px/1.2 "Cormorant Garamond";quotes:none}
 .letter p{margin:0 0 12px;color:light-dark(#4b423d,#d6ccc4)}
+.letter p.lead{font:italic 400 20px/1.35 "Cormorant Garamond";color:var(--ink);margin-bottom:14px}
+.letter p{font-size:14px;line-height:1.62}
+.app:not(.editing) .letter .wide.slot:not(.has){display:none}
+@media(max-height:700px){.letter p{font-size:13px;line-height:1.55;margin-bottom:9px}.letter p.lead{font-size:18px}.letter .scr{font-size:32px}.letter .wide{height:min(14svh,110px)}}
 .letter .scr{font-size:40px;color:var(--rose);text-align:right;margin-top:6px}
 
 /* s4 moments */
@@ -270,10 +274,9 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--rose)}
    <div class="wide slot" data-slot="letter" data-cap="Ảnh cho thư"></div>
    <div class="label">Đôi lời</div>
    <div class="thin"></div>
-   <q>Mọi câu chuyện hay đều cần một khán giả. Và người mình mong nhất là bạn.</q>
-   <div class="thin"></div>
-   <p>Bốn năm với những kịch bản, những buổi quay và cả những đêm chạy deadline. Mình đi được tới đây là nhờ có các bạn bên cạnh.</p>
-   <p>Buổi bảo vệ đồ án là chặng cuối của thời sinh viên. Mong bạn có mặt để cùng mình khép lại chương này thật đẹp.</p>
+   <p class="lead">Helu cả nhà, vậy là sau 4 năm thì mình cũng bước tới chặng đường này rồi, mình còn không nghĩ rằng chỉ vài ngày nữa thôi là mình sẽ bảo vệ đồ án tốt nghiệp.</p>
+   <p>Mới ngày nào còn là sinh viên năm nhất, lên Hoà Lạc cảm thấy thật chán và bỡ ngỡ, nhưng tới giờ mình lại thấy iu Hoà Lạc vô cùng. Hoà Lạc đã cho mình gặp rất nhiều người anh, người chị và những người bạn khiến thanh xuân của mình thật rực rỡ.</p>
+   <p>Mong buổi bảo vệ tới đây, những người đã chứng kiến sự trưởng thành và thay đổi từng ngày từ năm nhất đến giờ của mình sẽ tới và cùng chụp tấm ảnh kỉ niệm nha❤</p>
    <div class="scr">Trang Trần</div>
   </div>
  </section>
