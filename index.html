@@ -363,7 +363,7 @@ tick();setInterval(tick,1000);
 
 const toast=document.getElementById('toast');let tt;
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);};
-const V='?v=1';
+const V='?v=2';
 document.querySelectorAll('[data-slot]').forEach(el=>{const u='img/'+el.dataset.slot+'.jpg'+V;const im=new Image();
  im.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.classList.add('has');};im.src=u;});
 const bgm=document.getElementById('bgm'),mb=document.getElementById('music');let wantPlay=false;
